@@ -21,6 +21,7 @@ header img{display:block;width:min(230px,62vw);height:auto;margin:0 auto 22px}
 .film b{font-size:16px;line-height:1.45}
 .film time{font-size:14px;color:var(--gold);font-variant-numeric:tabular-nums}
 #films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px;margin:0 auto}.film{margin:0;align-content:start}.film:only-child{grid-column:1/-1;width:100%;max-width:420px;margin:0 auto}@media(min-width:700px){#films{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:16px}}
+.three#films{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.three .film{border-radius:12px}.three .film:last-child:nth-child(3n+1){grid-column:2}@media(max-width:699px){.three .film span.x{padding:8px 7px 9px;gap:3px}.three .film b{font-size:13.5px;line-height:1.4;overflow-wrap:break-word}.three .film time{font-size:13px}.three .film svg{width:30px;height:30px}}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
 button:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #lang{position:sticky;top:8px;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:420px;margin:0 auto;padding:4px;background:#0d0d0d;border:2px solid var(--gold);border-radius:16px;box-shadow:0 6px 20px #000a}
@@ -121,4 +122,5 @@ for(const b of $('lang').children)b.onclick=()=>{if(b.dataset.l===L)return;const
 v.addEventListener('timeupdate',()=>{const b=[...$('list').querySelectorAll('button')];let k=-1;b.forEach((x,i)=>{if(v.currentTime>=+x.dataset.s-.2)k=i});b.forEach((x,i)=>x.setAttribute('aria-current',i===k&&v.currentTime>0))});
 show(L);route();
 for(const a of document.querySelectorAll('nav a'))a.onclick=e=>{e.preventDefault();$(a.hash.slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-}</script></body></html>
+}</script><script>(()=>{const f=document.getElementById('films'),t=()=>f.classList.toggle('three',f.querySelectorAll('.film').length>5);t();new MutationObserver(t).observe(f,{childList:true})})()</script>
+</body></html>
