@@ -104,6 +104,7 @@ function quiz(){const t=T[L],Q=R,c=$('card');m.pause();if(c.contains(m))m.remove
     w.onclick=()=>part(w,q.r);n.onclick=()=>{qi++;quiz();$('quiz').scrollIntoView({block:'start'})};b.append(s,w,n)};return o});
   b.append(el('p','c',(qi+1)+' '+t.of+' '+Q.length),el('p','q',q.q),...os);c.replaceChildren(i,b)}
 let L=/^ar/i.test(navigator.language||'ar')?'ar':'en';try{L=localStorage.getItem('lang')||L}catch{}if(L!=='en')L='ar';
+{const K=['gold-room','permits','inspection'];F.sort((a,b)=>K.indexOf(a.id)-K.indexOf(b.id))}
 function cards(){$('films').replaceChildren(...F.map(g=>{const b=el('button','film'),p=el('span','p'),i=el('img'),x=el('span','x');i.src=g.id+'-'+L+'.jpg';i.alt='';p.append(i);
   p.insertAdjacentHTML('beforeend','<svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0d0d0dcc" stroke="#c6a664" stroke-width="2"/><path d="M27 21v26l21-13z" fill="#c6a664"/></svg>');
   x.append(el('b','',g.t[L]),el('time','',mm(g.C.dur[L])));b.append(p,x);b.onclick=()=>{location.hash=g.id;route();v.play().catch(()=>{})};return b}))}
